@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N ResNet_Full_Run
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=4:ngpus=1:mem=16gb
+#PBS -l walltime=24:00:00
+#PBS -o training_output.log
+#PBS -e training_error.log
+
+# Navigate to your folder
+cd ~/deep_learning/Assignment1/part_a
+
+# Load the environment
+module load apps/pytorch/1.10.0/gpu/intelpython3.7
+
+# Run the master script
+python main.py

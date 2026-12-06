@@ -1,0 +1,34 @@
+#!/bin/bash
+#PBS -N LDM_Train_Full
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb:centos=icelake
+#PBS -l walltime=24:00:00
+#PBS -o logs/ldm_train_full.log
+#PBS -j oe
+
+cd ~/deep_learning/Assignment2/Generative_model
+mkdir -p logs
+
+# Symlink dataset from the CLIP subfolder
+if [ ! -d "./data" ]; then
+    ln -sfn ../CLIP/data ./data
+fi
+
+module load apps/miniconda/24.7.1
+source activate dl_assign2
+
+echo "=== Starting Full LDM Training (100 Epochs) on Icelake ==="
+python train_ldm.py \
+    --train_img_dir ./data/A2_dataset/Part_A/train/images \
+    --train_json ./data/A2_dataset/Part_A/train/clevr_train_captions.json \
+    --val_img_dir ./data/A2_dataset/Part_A/val/images \
+    --val_json ./data/A2_dataset/Part_A/val/clevr_val_captions.json \
+    --vae_weights_path ~/scratch/deep_learning/Assignment2/vae_checkpoints/vae_best.pth \
+    --latent_stats_path ./latent_stats.pt \
+    --checkpoint_dir ~/scratch/deep_learning/Assignment2/ldm_checkpoints \
+    --epochs 100 \
+    --batch_size 32 \
+    --lr 1e-4 \
+    --resume
+
+echo "=== LDM Full Training Completed! ==="

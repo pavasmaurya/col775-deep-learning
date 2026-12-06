@@ -1,0 +1,50 @@
+{
+    "Model_Marathi_Transfer_history": {
+        "train_loss": 0.24,
+        "val_loss": 5.36,
+        "tf_ratio": 0.18,
+        "val_bleu": 26.8,
+        "val_chrf": 47.73,
+        "val_ter": 61.48
+    },
+    "Model3_FrozenBERT_history": {
+        "train_loss": 2.03,
+        "val_loss": 6.22,
+        "tf_ratio": 0.6,
+        "val_bleu": 13.53,
+        "val_chrf": 31.49,
+        "val_ter": 81.83
+    },
+    "Model1_NoAttention_history": {
+        "train_loss": 4.06,
+        "val_loss": 6.94,
+        "tf_ratio": 0.6,
+        "val_bleu": 0.0,
+        "val_chrf": 0.74,
+        "val_ter": 97.85
+    },
+    "Model2_Attention_history": {
+        "train_loss": 0.31,
+        "val_loss": 8.42,
+        "tf_ratio": 0.6,
+        "val_bleu": 11.6,
+        "val_chrf": 28.91,
+        "val_ter": 86.9
+    },
+    "Model4_FinetunedBERT_history": {
+        "train_loss": 1.84,
+        "val_loss": 5.88,
+        "tf_ratio": 0.18,
+        "val_bleu": 17.08,
+        "val_chrf": 35.85,
+        "val_ter": 75.81
+    },
+    "Model_Marathi_Scratch_history": {
+        "train_loss": 0.39,
+        "val_loss": 5.51,
+        "tf_ratio": 0.18,
+        "val_bleu": 23.74,
+        "val_chrf": 44.75,
+        "val_ter": 64.07
+    }
+}

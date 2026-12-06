@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N CLIP_Test
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb:centos=skylake
+#PBS -l walltime=02:00:00
+#PBS -o logs/test_out.log
+#PBS -e logs/test_err.log
+
+cd ~/deep_learning/Assignment2/CLIP
+
+module load apps/miniconda/24.7.1
+source activate dl_assign2
+
+# Quick 2-epoch test on the V100
+python main.py --batch_size 64 --epochs 2

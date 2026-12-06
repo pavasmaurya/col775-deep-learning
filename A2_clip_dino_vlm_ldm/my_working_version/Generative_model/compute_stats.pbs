@@ -1,0 +1,26 @@
+#!/bin/bash
+#PBS -N LDM_Latent_Stats
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb:centos=skylake
+#PBS -l walltime=01:00:00
+#PBS -o logs/compute_stats.log
+#PBS -j oe
+
+cd ~/deep_learning/Assignment2/Generative_model
+mkdir -p logs
+
+# Symlink dataset from the CLIP subfolder
+if [ ! -d "./data" ]; then
+    ln -sfn ../CLIP/data ./data
+fi
+
+module load apps/miniconda/24.7.1
+source activate dl_assign2
+
+echo "=== Computing latent statistics from trained VAE ==="
+python utils.py \
+    --train_img_dir ./data/A2_dataset/Part_A/train/images \
+    --train_json ./data/A2_dataset/Part_A/train/clevr_train_captions.json \
+    --weights ~/scratch/deep_learning/Assignment2/vae_checkpoints/vae_best.pth
+
+echo "=== Saved latent_stats.pt ==="

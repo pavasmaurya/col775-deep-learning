@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N Run_Baseline
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=4:ngpus=1:mem=16gb
+#PBS -l walltime=24:00:00
+#PBS -o logs/Baseline_out.log
+#PBS -e logs/Baseline_err.log
+
+cd ~/deep_learning/Assignment1/part_a
+module load apps/pytorch/1.10.0/gpu/intelpython3.7
+
+# FORCE SYNCHRONOUS CUDA EXECUTION
+export CUDA_LAUNCH_BLOCKING=1
+
+python main_single.py Baseline

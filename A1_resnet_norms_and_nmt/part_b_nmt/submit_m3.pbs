@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N Model3_FroBERT
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb:centos=skylake
+#PBS -l walltime=24:00:00
+#PBS -o logs/M3_out.log
+#PBS -j oe
+
+cd ~/deep_learning/Assignment1/part_b
+module load apps/pytorch/1.10.0/gpu/intelpython3.7
+
+python main3.py

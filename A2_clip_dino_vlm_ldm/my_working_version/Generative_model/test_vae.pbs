@@ -1,0 +1,31 @@
+#!/bin/bash
+#PBS -N VAE_Debug
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb:centos=skylake
+#PBS -l walltime=00:30:00
+#PBS -o logs/vae_debug.log
+#PBS -j oe
+
+cd ~/deep_learning/Assignment2/Generative_model
+mkdir -p logs checkpoints_debug
+
+# Symlink the extracted dataset from the CLIP subfolder (shared storage)
+if [ ! -d "./data" ]; then
+    ln -sfn ../CLIP/data ./data
+fi
+
+module load apps/miniconda/24.7.1
+source activate dl_assign2
+
+echo "=== Starting VAE Debug Run (2 Epochs) on Skylake ==="
+python train_vae.py \
+    --train_img_dir ./data/A2_dataset/Part_A/train/images \
+    --train_json ./data/A2_dataset/Part_A/train/clevr_train_captions.json \
+    --val_img_dir ./data/A2_dataset/Part_A/val/images \
+    --val_json ./data/A2_dataset/Part_A/val/clevr_val_captions.json \
+    --checkpoint_dir ~/scratch/deep_learning/Assignment2/vae_checkpoints_debug \
+    --epochs 2 \
+    --batch_size 32 \
+    --lr 1e-4
+
+echo "=== VAE Debug Run Completed! ==="

@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N CLIP_Train
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb:centos=icelake
+#PBS -l walltime=24:00:00
+#PBS -o logs/train_out.log
+#PBS -j oe
+
+cd ~/deep_learning/Assignment2/CLIP
+
+module load apps/miniconda/24.7.1
+source activate dl_assign2
+
+# Full 100-epoch run on the A100
+python main.py --batch_size 256 --epochs 100

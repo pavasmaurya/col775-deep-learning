@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N Run_BIN
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=2:mem=32gb
+#PBS -l walltime=24:00:00
+#PBS -o logs/BIN_out.log
+#PBS -e logs/BIN_err.log
+
+cd ~/deep_learning/Assignment1/part_a
+module load apps/pytorch/1.10.0/gpu/intelpython3.7
+
+python main_single.py BIN

@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N BN_BS8
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=1:mem=16gb:centos=skylake
+#PBS -l walltime=24:00:00
+#PBS -o logs/BN_BS8_out.log
+#PBS -j oe
+
+cd ~/deep_learning/Assignment1/part_a
+module load apps/pytorch/1.10.0/gpu/intelpython3.7
+
+python main_bs8.py BN

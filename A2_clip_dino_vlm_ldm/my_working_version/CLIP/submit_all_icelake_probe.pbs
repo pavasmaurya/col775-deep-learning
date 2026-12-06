@@ -1,0 +1,31 @@
+#!/bin/bash
+#PBS -N CLIP_All_Probes
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb:centos=icelake
+#PBS -l walltime=8:00:00
+#PBS -o logs/all_probes_out_2.log
+#PBS -j oe
+
+cd ~/deep_learning/Assignment2/CLIP
+
+module load apps/miniconda/24.7.1
+source activate dl_assign2
+
+# Store the exact path to your pre-trained CLIP weights in a variable
+WEIGHTS="~/scratch/deep_learning/Assignment2/clip_checkpoints/best_model.pth"
+
+# COMMENTED OUT - ALREADY DONE
+# echo "=== 1/4: CLS Embedding | Counting Task ==="
+# python probe_main.py --task count --weights_path $WEIGHTS --epochs 30 --batch_size 256
+
+echo "=== 2/4: CLS Embedding | Color Task ==="
+python probe_main.py --task color --weights_path $WEIGHTS --epochs 30 --batch_size 256
+
+# COMMENTED OUT - ALREADY DONE
+# echo "=== 3/4: GAP Embedding | Counting Task ==="
+# python probe_main.py --task count --use_gap --weights_path $WEIGHTS --epochs 30 --batch_size 256
+
+echo "=== 4/4: GAP Embedding | Color Task ==="
+python probe_main.py --task color --use_gap --weights_path $WEIGHTS --epochs 30 --batch_size 256
+
+echo "=== Color Probing Tasks Completed! ==="

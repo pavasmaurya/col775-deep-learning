@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N Model1_BiLSTM
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=2:mem=32gb:centos=haswell
+#PBS -l walltime=24:00:00
+#PBS -o logs/M1_out.log
+#PBS -e logs/M1_err.log
+
+cd ~/deep_learning/Assignment1/part_b
+module load apps/pytorch/1.10.0/gpu/intelpython3.7
+python main1.py

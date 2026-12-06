@@ -1,0 +1,33 @@
+#!/bin/bash
+#PBS -N LDM_Inference_FID
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb:centos=icelake
+#PBS -l walltime=12:00:00
+#PBS -o logs/inference_fid.log
+#PBS -j oe
+
+cd ~/deep_learning/Assignment2/Generative_model
+mkdir -p logs
+
+# Symlink dataset from the CLIP subfolder
+if [ ! -d "./data" ]; then
+    ln -sfn ../CLIP/data ./data
+fi
+
+module load apps/miniconda/24.7.1
+source activate dl_assign2
+
+echo "=== Running VAE + LDM inference and computing FID on 10K val images ==="
+python inference.py \
+    --train_img_dir ./data/A2_dataset/Part_A/train/images \
+    --train_json ./data/A2_dataset/Part_A/train/clevr_train_captions.json \
+    --val_img_dir ./data/A2_dataset/Part_A/val/images \
+    --val_json ./data/A2_dataset/Part_A/val/clevr_val_captions.json \
+    --vae_weights ~/scratch/deep_learning/Assignment2/vae_checkpoints/vae_best.pth \
+    --ldm_weights ~/scratch/deep_learning/Assignment2/ldm_checkpoints/ldm_best.pth \
+    --latent_stats_path ./latent_stats.pt \
+    --output_dir ~/scratch/deep_learning/Assignment2/eval_results \
+    --batch_size 32 \
+    --guidance_scale 4.0
+
+echo "=== Inference + FID Completed! ==="

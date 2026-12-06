@@ -1,0 +1,27 @@
+#!/bin/bash
+#PBS -N CLIP_tSNE
+#PBS -P col775.ee1230973.course
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb:centos=icelake
+#PBS -l walltime=03:00:00
+#PBS -o logs/tsne_viz.log
+#PBS -j oe
+
+cd ~/deep_learning/Assignment2/CLIP
+mkdir -p logs
+
+module load apps/miniconda/24.7.1
+source activate dl_assign2
+
+WEIGHTS="~/scratch/deep_learning/Assignment2/clip_checkpoints/best_model.pth"
+
+echo "=== Running t-SNE on CLIP training embeddings ==="
+python tsne_viz.py \
+    --weights_path $WEIGHTS \
+    --train_img_dir ./data/A2_dataset/Part_Aa/Clevr_official/images/train \
+    --train_count_json ./data/A2_dataset/Part_Aa/Probe-Datasets/clevr_count_train.json \
+    --output_dir ~/scratch/deep_learning/Assignment2/clip_eval_outputs \
+    --batch_size 256 \
+    --max_samples 70000 \
+    --tag clip
+
+echo "=== t-SNE finished ==="
